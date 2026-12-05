@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My documents · Gravcap Brewing</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" /><link rel="manifest" href="/staff.webmanifest" /><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" /><link rel="stylesheet" href="/css/styles.css" /><link rel="stylesheet" href="/css/hr.css" />
+</head>
+<body class="employee-page">
+  <header class="emp-topbar">
+    <div class="emp-topbar-left">
+      <div class="emp-topbar-logo"><img src="/assets/gravcap-logo.png" alt="" width="206" height="240" /></div>
+      <div><div class="topbar-eyebrow">GRAVCAP BREWING</div><h1 class="emp-topbar-title">My documents</h1></div>
+    </div>
+    <div class="row-actions">
+      <a class="btn btn-outline btn-sm" href="/" id="adminLink" hidden>Back office</a>
+      <a class="btn btn-outline btn-sm" href="/my-schedule.html" id="scheduleLink" hidden>My schedule</a>
+      <button class="btn btn-outline btn-sm" type="button" id="signOutBtn">Sign out</button>
+    </div>
+  </header>
+  <main class="emp-main"><div class="emp-main-inner" id="docView"><p class="muted">Loading…</p></div></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/documents.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f3a2a" />
+  <title>TV ticker &amp; breaks · Gravcap Brewing</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/events-admin.css" />
+  <link rel="stylesheet" href="/css/tv-ticker.css" />
+</head>
+<body class="employee-page ev-page">
+  <header class="emp-topbar">
+    <div class="emp-topbar-left">
+      <div class="emp-topbar-logo"><img src="/assets/gravcap-logo.png" alt="" width="206" height="240" /></div>
+      <div><div class="topbar-eyebrow">GRAVCAP BREWING · Owners</div><h1 class="emp-topbar-title">TV ticker &amp; breaks</h1></div>
+    </div>
+    <div class="row-actions">
+      <a class="btn btn-outline btn-sm" href="/">Back office</a>
+    </div>
+  </header>
+  <nav class="ev-tabs" id="tvTabs" aria-label="TV ticker and breaks">
+    <a href="#ticker" data-tab="ticker">Ticker</a>
+    <a href="#breaks" data-tab="breaks">Quickfire breaks</a>
+    <a href="#rewards" data-tab="rewards">Rewards ad</a>
+    <a href="/rewards" target="_blank" rel="noopener">Sign-up page ↗</a>
+  </nav>
+  <main class="ev-main"><div id="tvView" aria-live="polite"><p class="muted">Loading…</p></div></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/tv-ticker.js"></script>
+</body>
+</html>

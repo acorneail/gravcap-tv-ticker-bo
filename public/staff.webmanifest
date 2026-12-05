@@ -1,0 +1,15 @@
+{
+  "name": "Gravcap Staff",
+  "short_name": "Gravcap",
+  "description": "Schedule, open tickets and alerts for Gravcap Brewing staff",
+  "start_url": "/my-schedule.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f3a2a",
+  "theme_color": "#1f3a2a",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

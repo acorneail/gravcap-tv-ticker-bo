@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f3a2a" />
+  <title>Events &amp; Tickets · Gravcap Brewing</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/events-admin.css" />
+</head>
+<body class="employee-page ev-page">
+  <header class="emp-topbar">
+    <div class="emp-topbar-left">
+      <div class="emp-topbar-logo"><img src="/assets/gravcap-logo.png" alt="" width="206" height="240" /></div>
+      <div><div class="topbar-eyebrow">GRAVCAP BREWING · Owners</div><h1 class="emp-topbar-title" id="evTitle">Events &amp; Tickets</h1></div>
+    </div>
+    <div class="row-actions">
+      <a class="btn btn-outline btn-sm" href="/">Back office</a>
+    </div>
+  </header>
+  <nav class="ev-tabs" id="evTabs" aria-label="Events">
+    <a href="#list" data-tab="list">Events</a>
+    <a href="#settings" data-tab="settings">Ticket settings</a>
+    <a href="/tickets/" target="_blank" rel="noopener">Public page ↗</a>
+    <a href="/checkin.html" target="_blank" rel="noopener">Door check-in ↗</a>
+  </nav>
+  <div class="ev-modebar" id="evMode" hidden></div>
+  <main class="ev-main"><div id="evView" aria-live="polite"><p class="muted">Loading…</p></div></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/events-admin.js"></script>
+</body>
+</html>

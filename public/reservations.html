@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f3a2a" />
+  <title>Party &amp; Karaoke Rooms · Gravcap Brewing</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/events-admin.css" />
+  <link rel="stylesheet" href="/css/reservations.css" />
+</head>
+<body class="employee-page ev-page">
+  <header class="emp-topbar">
+    <div class="emp-topbar-left">
+      <div class="emp-topbar-logo"><img src="/assets/gravcap-logo.png" alt="" width="206" height="240" /></div>
+      <div><div class="topbar-eyebrow" id="rvEyebrow">GRAVCAP BREWING</div><h1 class="emp-topbar-title">Party &amp; Karaoke Rooms</h1></div>
+    </div>
+    <div class="row-actions"><a class="btn btn-outline btn-sm" href="/" id="rvBack">Back office</a></div>
+  </header>
+  <nav class="ev-tabs" id="evTabs" aria-label="Rooms">
+    <a href="#calendar" data-tab="calendar">Calendar</a>
+    <a href="#list" data-tab="list">Bookings</a>
+    <a href="#report" data-tab="report">Reports</a>
+    <a href="#rooms" data-tab="rooms">Rooms setup</a>
+    <a href="#access" data-tab="access" data-owner hidden>Manager access</a>
+  </nav>
+  <div class="ev-modebar" id="rvBar" hidden></div>
+  <main class="ev-main"><div id="rvView" aria-live="polite"><p class="muted">Loading…</p></div></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/reservations.js"></script>
+</body>
+</html>

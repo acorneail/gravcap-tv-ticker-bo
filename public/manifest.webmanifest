@@ -1,0 +1,15 @@
+{
+  "name": "Gravcap Brew Batches",
+  "short_name": "Gravcap Brew",
+  "description": "Batch checklist for the brewhouse",
+  "start_url": "/recipes.html#batches",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f3a2a",
+  "theme_color": "#1f3a2a",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

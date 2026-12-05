@@ -1,0 +1,34 @@
+/* How-to video sheet and play buttons (Prep Station and the owner's Prep Recipes editor). */
+.sv-sheet { position: fixed; inset: 0; z-index: 1000; background: rgba(5, 9, 7, .82); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top)) 16px 16px; }
+.sv-box { width: min(1100px, 100%); background: #111914; border: 2px solid #34443b; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.sv-light .sv-box { background: #fff; border-color: var(--stone-200, #e3e0d5); }
+.sv-head { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 12px 16px; color: #f7f6f2; }
+.sv-light .sv-head { color: var(--charcoal-900, #2b2a25); }
+.sv-titles { min-width: 0; }
+.sv-titles small { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: #f0a92c; }
+.sv-titles strong { display: block; font-size: 20px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sv-titles span { display: block; font-size: 13px; color: #b9c4bc; margin-top: 2px; }
+.sv-light .sv-titles span { color: var(--stone-500, #6f6c62); }
+.sv-close { flex: none; min-height: 52px; min-width: 110px; border-radius: 12px; border: 2px solid #34443b; background: #1a231e; color: #f7f6f2; font-size: 18px; font-weight: 800; cursor: pointer; font-family: inherit; }
+.sv-light .sv-close { background: #fff; color: var(--forest-900, #1f3a2a); border-color: var(--stone-300, #cdc8b9); }
+.sv-media { position: relative; aspect-ratio: 16 / 9; background: #000; max-height: calc(100dvh - 140px); }
+.sv-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+
+/* the play button on a step */
+.sv-play { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 16px 0 10px; border-radius: 999px; border: 2px solid #5aa9ff; background: rgba(90,169,255,.12); color: #9ccbff; font-size: 16px; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.sv-play.sv-play-sm { min-height: 44px; padding: 0 12px 0 8px; gap: 6px; font-size: 14px; font-weight: 700; border-width: 1px; border-color: var(--k-line, #34443b); background: transparent; color: var(--k-dim, #b9c4bc); }
+.sv-play.sv-play-sm svg { width: 18px; height: 18px; }
+.sv-play:active { transform: scale(.97); }
+.sv-play.is-light { border-color: var(--forest-700, #335c44); background: var(--white, #fff); color: var(--forest-900, #1f3a2a); min-height: 40px; font-size: 14px; }
+
+/* "Watch video" (menu items, brewing steps): small, only where a link is set, opens on tap */
+.wv-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: var(--forest-700, #2d5a3f); font: 700 14px/1 system-ui, -apple-system, sans-serif; cursor: pointer; white-space: nowrap; }
+.wv-btn svg { width: 20px; height: 20px; flex: none; }
+.wv-btn:hover { background: rgba(31,58,42,.07); }
+.k-item-wrap { position: relative; }
+.k-item-wrap > .wv-btn { position: absolute; top: 10px; right: 10px; color: #f0c860; background: rgba(10,15,12,.75); border-color: rgba(240,200,96,.6); }
+.k-item-wrap.has-video > .k-item { padding-right: 150px; }
+.pos-sheet .wv-btn { margin: 2px 0 10px; }
+.bt-row-body .wv-btn, .bt-current .wv-btn, .rb-step-body .wv-btn { margin-top: 8px; }
+.rb-step-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.wv-edit { font-size: 13px; padding: 5px 10px; }

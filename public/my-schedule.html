@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Schedule · Gravcap Brewing</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" /><link rel="manifest" href="/staff.webmanifest" /><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" /><link rel="stylesheet" href="/css/push.css" /><link rel="stylesheet" href="/css/styles.css" /><link rel="stylesheet" href="/css/hr.css" />
+</head>
+<body class="employee-page">
+  <header class="emp-topbar">
+    <div class="emp-topbar-left">
+      <div class="emp-topbar-logo"><img src="/assets/gravcap-logo.png" alt="" width="206" height="240" /></div>
+      <div><div class="topbar-eyebrow">GRAVCAP BREWING</div><h1 class="emp-topbar-title">My Schedule</h1></div>
+    </div>
+    <div class="row-actions">
+      <a class="btn btn-outline btn-sm" href="/" id="adminLink" hidden>Back office</a>
+      <a class="btn btn-outline btn-sm" href="/recipes.html" id="recipesLink" hidden>Recipe books</a>
+      <a class="btn btn-outline btn-sm" href="/cook-recipes.html" id="cookRecipesLink" hidden>Cook recipes</a>
+      <a class="btn btn-outline btn-sm" href="/stations.html#tasks" id="ipadPinLink" hidden>Assign tasks · iPad PIN</a>
+      <!-- events branch: room managers --><a class="btn btn-outline btn-sm" href="/reservations.html" id="roomsLink" hidden>Party rooms</a>
+      <script type="module" src="/js/rooms-link.js"></script><!-- /events branch -->
+      <a class="btn btn-primary btn-sm" href="/pos.html" id="posLink" hidden>Take an order</a>
+      <a class="btn btn-primary btn-sm" href="/pos.html#bar" id="barLink" hidden>Bar</a>
+      <a class="btn btn-primary btn-sm" href="/my-tickets.html" id="myTicketsLink" hidden>My open tickets</a>
+      <button class="btn btn-outline btn-sm" type="button" id="signOutBtn">Sign out</button>
+    </div>
+  </header>
+  <main class="emp-main"><div class="emp-main-inner" id="hrSlot" hidden></div><div class="emp-main-inner" id="pushSlot" hidden></div><div class="emp-main-inner" id="tasksSlot" hidden></div><div class="emp-main-inner" id="empView"><p class="muted">Loading…</p></div></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/docs-banner.js"></script>
+  <script type="module" src="/js/hr-card.js"></script>
+  <script type="module" src="/js/my-tasks.js"></script>
+  <script type="module" src="/js/employee.js"></script>
+  <script type="module" src="/js/push-button.js"></script>
+  <script type="module" src="/js/recipe-link.js"></script>
+  <script type="module" src="/js/cook-link.js"></script>
+  <script type="module" src="/js/tickets-link.js"></script>
+  <script type="module" src="/js/pos-link.js"></script>
+  <script type="module" src="/js/manual-link.js"></script>
+</body>
+</html>

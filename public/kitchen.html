@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0f0c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Gravcap Kitchen" />
+  <link rel="manifest" href="/kitchen.webmanifest" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <title>Kitchen · Gravcap Brewing</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/step-video.css" />
+  <link rel="stylesheet" href="/css/recipes.css" />
+  <link rel="stylesheet" href="/css/kiosk.css" />
+</head>
+<body class="kiosk-body">
+  <header class="k-top">
+    <div class="k-brand"><img src="/assets/gravcap-logo.png" alt="" /><div><small>GRAVCAP BREWING</small><strong>Kitchen</strong></div></div>
+    <div class="k-stats">
+      <div class="k-stat"><b id="statCooking">0</b><span>Cooking</span></div>
+      <div class="k-stat is-ready"><b id="statReady">0</b><span>Ready to serve</span></div>
+    </div>
+    <div class="k-tools">
+      <button class="k-btn" type="button" id="cookBtn">Who's on: <span id="cookName">nobody picked</span></button>
+      <button class="k-btn" type="button" id="recipesBtn">Recipes</button>
+      <a class="k-btn" href="/manuals/Gravcap-cook.pdf" target="_blank" rel="noopener" id="manualBtn">Manual</a>
+      <span class="k-chip" id="syncChip"><i></i>Connecting…</span>
+      <span class="k-chip" id="wakeChip"><i></i>Screen stays on</span>
+      <span class="k-clock" id="clock"></span>
+    </div>
+  </header>
+  <div id="banner"></div>
+  <main class="k-main"><div class="k-board" id="board"></div></main>
+  <div class="k-toast" id="kToast" role="status" aria-live="polite" hidden></div>
+  <div id="overlay"></div>
+  <script type="module" src="/js/kitchen.js"></script>
+</body>
+</html>

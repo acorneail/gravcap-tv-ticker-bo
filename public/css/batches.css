@@ -1,0 +1,225 @@
+/* Batches: list, New Batch form, and the checklist. The checklist is built for a wall-mounted iPad:
+   huge tap targets for wet or gloved hands, high contrast, readable from a few feet away. */
+
+.rb-progress-bar { flex: 1; height: 10px; border-radius: 999px; background: var(--stone-200); overflow: hidden; }
+.rb-progress-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--forest-700), var(--gold-500)); border-radius: 999px; transition: width .3s; }
+.bt-newbtn { min-height: 56px; font-size: 18px; padding: 0 26px; border-radius: 14px; font-weight: 800; }
+.bt-code { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: .02em; }
+
+/* ---- list ---- */
+.bt-cards { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .bt-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .bt-cards { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+.bt-card { display: block; background: var(--white); border: 2px solid var(--stone-200); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); }
+.bt-card:hover { border-color: var(--forest-700); }
+.bt-card.is-complete { background: var(--stone-50); }
+.bt-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bt-card .bt-code { font-size: 22px; color: var(--forest-900); }
+.bt-card h3 { margin: 8px 0 0; font-size: 17px; font-weight: 800; }
+.bt-prog-line { display: flex; gap: 12px; align-items: center; margin-top: 12px; font-weight: 800; font-size: 14px; }
+.bt-prog-line .rb-progress-bar { height: 14px; }
+.bt-now { margin-top: 8px; font-size: 14px; color: var(--stone-600); }
+.bt-ipad { margin-top: 18px; }
+.bt-ipad li { font-size: 14px; }
+
+/* ---- New Batch form ---- */
+.bt-idbox { background: var(--forest-900); color: var(--white); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
+.bt-idbox span { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-500); }
+.bt-idbox strong { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.bt-idbox em { flex-basis: 100%; font-style: normal; font-size: 13px; color: var(--stone-200); }
+.bt-form .filter-field > span { font-size: 13px; font-weight: 800; }
+.bt-form .rb-hint { display: block; margin-top: 6px; }
+@media (min-width: 700px) {
+  .bt-form { padding: 28px 32px; }
+  .bt-form .input-control { min-height: 64px; font-size: 20px; border-radius: 12px; }
+  .bt-form textarea.input-control { min-height: 120px; }
+  .bt-form .filter-field > span { font-size: 15px; }
+  .bt-form .rb-hint { font-size: 14px; }
+  .bt-idbox strong { font-size: 46px; }
+  .bt-start, .bt-form .rb-form-actions .btn { min-height: 72px; font-size: 22px; padding: 0 36px; border-radius: 14px; }
+  .bt-form .rb-form-grid { gap: 18px 24px; }
+}
+
+/* ---- the checklist page ---- */
+body.bt-mode .emp-topbar, body.bt-mode .rb-tabs { display: none; }
+body.bt-mode .rb-main { padding: 0 0 48px; }
+body.bt-mode .rb-inner { max-width: none; }
+body.bt-mode { -webkit-tap-highlight-color: transparent; }
+body.bt-mode button, body.bt-mode a { touch-action: manipulation; }
+
+.bt-bar { position: sticky; top: 0; z-index: 30; background: var(--forest-950); color: var(--white); padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); display: grid; gap: 8px 16px; grid-template-columns: auto minmax(0, 1fr); align-items: center; box-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
+.bt-back { color: var(--white); font-weight: 800; font-size: 16px; padding: 10px 14px; border: 2px solid rgba(255, 255, 255, .4); border-radius: 12px; min-height: 48px; display: inline-flex; align-items: center; }
+.bt-id { min-width: 0; display: flex; flex-direction: column; }
+.bt-id .bt-code { font-size: 26px; color: var(--gold-500); line-height: 1.1; }
+.bt-sub { font-size: 14px; color: var(--stone-200); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt-prog { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
+.bt-prog-bar { flex: 1; height: 16px; border-radius: 999px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+.bt-prog-bar i { display: block; height: 100%; background: var(--gold-500); border-radius: 999px; transition: width .3s; }
+.bt-prog-text { font-size: 16px; font-weight: 700; white-space: nowrap; }
+.bt-prog-text b { font-size: 22px; color: var(--gold-500); }
+.bt-status { display: none; gap: 8px; align-items: center; flex-wrap: wrap; grid-column: 1 / -1; }
+.bt-timers { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.bt-timers:empty { display: none; }
+.bt-chip { background: rgba(255, 255, 255, .12); border: 2px solid rgba(255, 255, 255, .35); color: var(--white); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; }
+button.bt-chip { cursor: pointer; }
+.bt-chip.is-off { border-color: #ffb3ae; color: #ffd6d3; }
+.bt-chip-timer { background: var(--gold-500); border-color: var(--gold-500); color: var(--charcoal-900); }
+.bt-chip-timer.is-due { background: #d32f2f; border-color: #d32f2f; color: var(--white); animation: bt-pulse 1s infinite; }
+
+.bt-meta { padding: 10px 16px 0; font-size: 14px; color: var(--stone-600); }
+body.bt-mode .rb-banner { margin: 10px 14px 0; }
+.bt-grid { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 12px 14px 0; align-items: start; }
+
+/* the sticky "next step" panel */
+.bt-current { position: sticky; top: calc(var(--bt-bar-h, 120px) + 8px); z-index: 20; background: var(--white); border: 4px solid var(--gold-500); border-radius: 20px; padding: 16px 18px 18px; box-shadow: 0 8px 28px rgba(31, 58, 42, .22); }
+.bt-current-done { border-color: var(--forest-700); }
+.bt-cur-kicker { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--forest-700); }
+.bt-cur-title { margin: 6px 0 0; font-size: 22px; line-height: 1.15; font-weight: 800; color: var(--charcoal-900); }
+.bt-cur-detail { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--charcoal-800); display: none; }
+.bt-current.is-open .bt-cur-detail, .bt-current-done .bt-cur-detail { display: block; }
+.bt-cur-chips { margin-top: 8px; }
+.bt-cur-chips .rb-chip, .bt-row .rb-chip { font-size: 15px; padding: 4px 12px; }
+.bt-cur-inputs { display: none; gap: 10px; margin-top: 12px; grid-template-columns: 1fr; }
+.bt-current.is-open .bt-cur-inputs { display: grid; }
+.bt-cur-inputs label span { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--stone-500); margin-bottom: 4px; }
+.bt-cur-inputs .input-control { min-height: 56px; font-size: 18px; width: 100%; }
+.bt-more-toggle { margin-top: 8px; background: none; border: 0; color: var(--forest-700); font-weight: 800; font-size: 15px; text-decoration: underline; padding: 10px 0; min-height: 44px; cursor: pointer; font-family: inherit; }
+.bt-big { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; margin-top: 10px; min-height: 72px; border: 0; border-radius: 18px; background: var(--gold-500); color: var(--charcoal-900); font-size: 26px; font-weight: 800; cursor: pointer; font-family: inherit; box-shadow: 0 4px 0 var(--gold-600); }
+.bt-big:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--gold-600); }
+.bt-big:disabled { opacity: .6; }
+.bt-big-green { background: var(--forest-700); color: var(--white); box-shadow: 0 4px 0 var(--forest-950); }
+.bt-big-mark { width: 22px; height: 38px; border: solid currentColor; border-width: 0 7px 7px 0; transform: rotate(45deg) scale(.6); margin-top: -10px; flex: 0 0 auto; }
+.bt-big-green .bt-big-mark { display: none; }
+.bt-reopen { margin-top: 12px; min-height: 56px; }
+
+/* the full list */
+.bt-stage { margin-bottom: 18px; }
+.bt-stage-title { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 10px 14px; background: var(--forest-900); color: var(--white); border-radius: 14px; font-size: 18px; font-weight: 800; }
+.bt-stage-title .rb-stage-num { background: var(--gold-500); color: var(--charcoal-900); }
+.bt-stage-title .rb-stage-count { background: rgba(255, 255, 255, .2); color: var(--white); }
+.bt-stage-title .rb-stage-count.is-done { background: var(--gold-500); color: var(--charcoal-900); }
+.bt-row { display: grid; grid-template-columns: 60px 1fr; gap: 12px; background: var(--white); border: 2px solid var(--stone-300); border-radius: 16px; padding: 12px; margin-bottom: 10px; min-height: 84px; }
+.bt-row.is-current { border-color: var(--gold-500); background: var(--gold-100); }
+.bt-row.is-done { background: var(--stone-50); border-color: var(--stone-200); }
+.bt-box { width: 56px; height: 56px; border-radius: 14px; border: 4px solid var(--charcoal-900); background: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.bt-row.is-done .bt-box { background: var(--forest-900); border-color: var(--forest-900); }
+.bt-tick { display: none; width: 14px; height: 26px; border: solid var(--white); border-width: 0 6px 6px 0; transform: rotate(45deg) translate(-2px, -3px); }
+.bt-row.is-done .bt-tick { display: block; }
+.bt-row-title { font-size: 17px; font-weight: 800; line-height: 1.25; color: var(--charcoal-900); }
+.bt-row.is-done .bt-row-title { color: var(--stone-600); }
+.bt-row-detail { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--charcoal-800); }
+.bt-row.is-done .bt-row-detail { color: var(--stone-500); }
+.bt-who { margin-top: 8px; font-size: 15px; font-weight: 700; color: var(--ok-text); }
+.bt-link { margin-top: 4px; background: none; border: 0; color: var(--forest-700); font-weight: 800; font-size: 15px; text-decoration: underline; padding: 10px 0; min-height: 44px; cursor: pointer; font-family: inherit; }
+
+/* timers */
+.bt-timer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; background: var(--stone-50); border: 2px solid var(--stone-300); border-radius: 14px; padding: 8px 12px; }
+.bt-timer.is-running { border-color: var(--forest-700); background: var(--ok-bg); }
+.bt-timer.is-paused { border-color: var(--gold-600); background: var(--gold-100); }
+.bt-timer.is-due { border-color: #d32f2f; background: #fdeaea; animation: bt-pulse 1s infinite; }
+.bt-time { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--charcoal-900); min-width: 90px; }
+.bt-timer.is-due .bt-time { color: #b3261e; }
+.bt-timer-label { font-size: 14px; font-weight: 700; color: var(--stone-600); }
+.bt-tbtn { min-height: 52px; font-size: 17px; padding: 0 20px; border-radius: 12px; }
+.bt-timer-big { margin-top: 12px; }
+.bt-timer-big .bt-time { font-size: 44px; }
+@keyframes bt-pulse { 50% { box-shadow: 0 0 0 6px rgba(211, 47, 47, .35); } }
+@media (prefers-reduced-motion: reduce) { .bt-chip-timer.is-due, .bt-timer.is-due { animation: none; } }
+
+/* confirmations and note sheet: big buttons */
+.bt-sheet .sheet-panel .input-control { min-height: 60px; font-size: 20px; }
+.bt-sheet-body { font-size: 18px; line-height: 1.45; margin: 6px 0 0; }
+.bt-sheet-actions { display: flex; gap: 12px; margin-top: 20px; }
+.bt-sheet-btn { flex: 1; min-height: 68px; font-size: 19px; font-weight: 800; border-radius: 14px; }
+
+.bt-admin { margin: 18px 14px 0; }
+.bt-log { margin-top: 12px; font-size: 13px; }
+.bt-log ul { margin: 8px 0 0; padding-left: 18px; max-height: 300px; overflow: auto; }
+
+/* ---- tablet: iPad portrait (820 x 1180) ---- */
+@media (min-width: 700px) {
+  .bt-bar { grid-template-columns: auto minmax(0, 1fr) auto; padding: 14px 24px; padding-top: max(14px, env(safe-area-inset-top)); gap: 10px 22px; }
+  .bt-back { font-size: 20px; min-height: 60px; padding: 0 22px; }
+  .bt-id .bt-code { font-size: 44px; }
+  .bt-sub { font-size: 20px; }
+  .bt-status { display: flex; grid-column: 1 / -1; justify-content: flex-start; }
+  .bt-prog { gap: 18px; }
+  .bt-prog-bar { height: 24px; }
+  .bt-prog-text { font-size: 20px; }
+  .bt-prog-text b { font-size: 32px; }
+  .bt-meta { padding: 12px 24px 0; font-size: 16px; }
+  .bt-grid { padding: 16px 24px 0; gap: 18px; }
+  .bt-current { top: calc(var(--bt-bar-h, 160px) + 10px); padding: 22px 26px 26px; max-height: calc(100vh - var(--bt-panel-top, 200px) - 14px); max-height: calc(100dvh - var(--bt-panel-top, 200px) - 14px); overflow-y: auto; }
+  .bt-cur-kicker { font-size: 16px; }
+  .bt-cur-title { font-size: clamp(32px, 4.4vw, 46px); }
+  .bt-cur-detail { display: block; font-size: 22px; line-height: 1.45; }
+  .bt-more-toggle { display: none; }
+  .bt-cur-inputs { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; margin-top: 16px; }
+  .bt-cur-inputs .input-control { min-height: 68px; font-size: 22px; }
+  .bt-cur-inputs label span { font-size: 14px; }
+  .bt-cur-chips .rb-chip { font-size: 20px; padding: 6px 16px; }
+  .bt-big { min-height: 120px; font-size: 42px; border-radius: 24px; margin-top: 16px; gap: 22px; }
+  .bt-big-mark { width: 30px; height: 56px; border-width: 0 10px 10px 0; margin-top: -16px; }
+  .bt-time { font-size: 40px; }
+  .bt-timer-big .bt-time { font-size: 72px; }
+  .bt-tbtn { min-height: 64px; font-size: 20px; padding: 0 28px; }
+  .bt-timer-big .bt-tbtn { min-height: 76px; font-size: 24px; padding: 0 34px; }
+  .bt-timer-label { font-size: 18px; }
+  .bt-stage-title { font-size: 24px; padding: 14px 18px; }
+  .bt-row { grid-template-columns: 92px 1fr; gap: 20px; padding: 18px; min-height: 120px; }
+  .bt-box { width: 80px; height: 80px; border-radius: 20px; border-width: 5px; }
+  .bt-tick { width: 20px; height: 38px; border-width: 0 8px 8px 0; }
+  .bt-row-title { font-size: 26px; }
+  .bt-row-detail { font-size: 20px; }
+  .bt-who { font-size: 19px; }
+  .bt-link { font-size: 18px; min-height: 56px; }
+  .bt-row .rb-chip { font-size: 18px; padding: 4px 14px; }
+  .bt-sheet-body { font-size: 22px; }
+  .bt-sheet-btn { min-height: 88px; font-size: 24px; }
+  .bt-sheet .sheet-title { font-size: 28px; }
+  .bt-sheet .sheet-panel { max-width: 640px; }
+  .bt-admin { margin: 24px 24px 0; }
+}
+
+/* ---- iPad landscape (1180 x 820, 1366 x 1024): current step stays in view on the left ---- */
+@media (min-width: 1000px) {
+  .bt-bar { grid-template-columns: auto minmax(260px, 1fr) minmax(280px, 1.1fr) auto; }
+  .bt-prog { grid-column: auto; }
+  .bt-status { grid-column: auto; justify-content: flex-end; }
+  .bt-timers { grid-column: 1 / -1; }
+  .bt-grid { grid-template-columns: minmax(420px, 5fr) 6fr; gap: 24px; }
+  .bt-current { padding: 24px 28px 28px; }
+  .bt-cur-title { font-size: clamp(34px, 3.4vw, 50px); }
+  .bt-cur-inputs { grid-template-columns: 1fr; }
+  .bt-big { min-height: 132px; font-size: 46px; }
+  .bt-id .bt-code { font-size: 40px; }
+}
+
+/* the Check off button stays in view even when the panel scrolls */
+.bt-big-wrap { position: sticky; bottom: -2px; background: var(--white); padding-top: 4px; margin-top: 6px; }
+.bt-big-wrap .bt-big { margin-top: 6px; }
+/* iPad landscape is only ~820 px tall: tighten the panel so the button is always on screen */
+@media (min-width: 1000px) and (max-height: 900px) {
+  .bt-bar { padding-top: 10px; padding-bottom: 10px; }
+  .bt-id .bt-code { font-size: 34px; }
+  .bt-current { padding: 16px 22px 14px; }
+  .bt-cur-title { font-size: clamp(30px, 3vw, 40px); }
+  .bt-cur-detail { font-size: 19px; line-height: 1.35; }
+  .bt-cur-inputs { grid-template-columns: 1fr 1fr; margin-top: 10px; }
+  .bt-cur-inputs .input-control { min-height: 56px; font-size: 20px; }
+  .bt-timer-big .bt-time { font-size: 56px; }
+  .bt-timer-big .bt-tbtn { min-height: 64px; }
+  .bt-big { min-height: 104px; font-size: 40px; }
+  /* the timer sits on one row, so the pinned "Check off" button no longer covers Pause or Reset */
+  .bt-timer-big { flex-wrap: nowrap; gap: 6px 10px; padding: 6px 10px; }
+  .bt-timer-big .bt-time { font-size: 46px; min-width: 0; }
+  .bt-timer-big .bt-timer-label { font-size: 15px; }
+  .bt-timer-big .bt-tbtn { min-height: 56px; font-size: 20px; padding: 0 16px; }
+}
+
+/* brew iPad PIN card (normal sign-in) */
+.bt-pin { margin-top: 18px; }
+.bt-pin-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding: 0 16px 16px; }
+.bt-pin-form .filter-field { min-width: 160px; }
+.bt-pin-form .btn { min-height: 48px; }
+.pin-line { margin-top: 6px; }

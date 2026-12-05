@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in · Gravcap Brewing</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" /><link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-page">
+  <main id="loginPanel" class="auth-card">
+      <div class="auth-brand">
+        <img src="/assets/gravcap-logo.png" alt="Gravcap Brewing" width="206" height="240" />
+        <div class="brand-name">GRAVCAP BREWING</div>
+        <div class="brand-sub">Sign in</div>
+      </div>
+    <form id="loginForm" novalidate>
+      <label class="filter-field"><span>Email</span><input class="input-control" id="email" type="email" autocomplete="username webauthn" required /></label>
+      <label class="filter-field"><span>Password</span><input class="input-control" id="password" type="password" autocomplete="current-password" required /></label>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+      <p class="error-text" id="loginError" role="alert" hidden></p>
+    </form>
+    <div class="or-div">or</div>
+    <button class="btn btn-outline" type="button" id="passkeyBtn">Sign in with Touch ID / Face ID</button>
+    <p class="small muted" style="margin-top:14px;">Staff: your manager sends you an invite link to set your password. Forgot it? Ask your manager for a new invite.</p>
+  </main>
+  <div id="securityPanel" hidden></div>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

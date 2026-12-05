@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#13241a" />
+  <title>Join the GravCap Rewards Club</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/tv-ticker.css" />
+</head>
+<body class="rw-page">
+  <main class="rw-wrap">
+    <div class="rw-hero"><img src="/assets/gravcap-logo.png" alt="GravCap Brewing" width="206" height="240" /><h1 id="rwHead">Join the GravCap Rewards Club</h1><p>GravCap Brewing · Oxford, Michigan</p></div>
+    <ul class="rw-ben" id="rwBen"></ul>
+    <div id="rwSample"></div>
+    <form class="rw-card" id="rwForm" novalidate>
+      <h2>Sign up in 30 seconds</h2>
+      <div class="rw-row">
+        <label><span>First name</span><input name="first_name" autocomplete="given-name" maxlength="40" required /></label>
+        <label><span>Last name</span><input name="last_name" autocomplete="family-name" maxlength="40" /></label>
+      </div>
+      <label><span>Mobile phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(248) 555-0123" required /></label>
+      <div class="rw-row">
+        <label><span>Birthday month (optional)</span><select name="birthday_month" id="bm"><option value="">Month</option></select></label>
+        <label><span>Day</span><select name="birthday_day" id="bd"><option value="">Day</option></select></label>
+      </div>
+      <label class="rw-hp" aria-hidden="true"><span>Website</span><input name="website" tabindex="-1" autocomplete="off" /></label>
+      <label class="rw-agree"><input type="checkbox" name="agree" /><span>Sign me up for GravCap Rewards. My points are kept with my phone number in GravCap's Square account. I can ask to leave anytime.</span></label>
+      <div id="rwErr"></div>
+      <button type="submit" id="rwGo">Join the club</button>
+    </form>
+    <p class="rw-fine">Already a member? Just give your phone number when you pay.</p>
+  </main>
+  <script type="module" src="/js/rewards-join.js"></script>
+</body>
+</html>

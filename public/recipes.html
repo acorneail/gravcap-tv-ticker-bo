@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f3a2a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Gravcap Brew" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <title>Recipe Books · Gravcap Brewing</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/step-video.css" />
+  <link rel="stylesheet" href="/css/hr.css" />
+  <link rel="stylesheet" href="/css/recipes.css" />
+  <link rel="stylesheet" href="/css/batches.css" />
+</head>
+<body class="employee-page recipes-page">
+  <header class="emp-topbar">
+    <div class="emp-topbar-left">
+      <div class="emp-topbar-logo"><img src="/assets/gravcap-logo.png" alt="" width="206" height="240" /></div>
+      <div><div class="topbar-eyebrow">GRAVCAP BREWING</div><h1 class="emp-topbar-title">Recipe Books</h1></div>
+    </div>
+    <div class="row-actions">
+      <a class="btn btn-outline btn-sm" href="/" id="adminLink" hidden>Back office</a>
+      <a class="btn btn-outline btn-sm" href="/my-schedule.html" id="scheduleLink" hidden>My schedule</a>
+      <button class="btn btn-outline btn-sm" type="button" id="signOutBtn">Sign out</button>
+    </div>
+  </header>
+  <nav class="rb-tabs" id="tabs" aria-label="Recipe books"></nav>
+  <main class="rb-main"><div class="rb-inner" id="view"><p class="muted">Loading…</p></div></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/docs-banner.js"></script>
+  <script type="module" src="/js/recipes.js"></script>
+</body>
+</html>

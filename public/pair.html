@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0f0c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <title>Set up this iPad · Gravcap Brewing</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/kiosk.css" />
+</head>
+<body class="kiosk-body">
+  <main class="k-pair">
+    <img src="/assets/gravcap-logo.png" alt="" />
+    <h1>Set up this iPad</h1>
+    <div id="already" hidden></div>
+    <form id="pairForm" novalidate>
+      <p>Ask a manager for a set-up code (or open the set-up link they sent). They find it in the back office under <strong>Staff &amp; Schedules → iPad logins</strong>. Type the 8 letters and numbers below.</p>
+      <input class="k-code" id="code" name="code" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" aria-label="Set-up code" />
+      <button class="k-btn primary" type="submit" id="go">Pair this iPad</button>
+      <div class="k-err" id="err" role="alert"></div>
+    </form>
+  </main>
+  <script type="module" src="/js/pair.js"></script>
+</body>
+</html>

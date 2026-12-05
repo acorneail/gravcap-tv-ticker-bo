@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gravcap-backoffice",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-25",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/manuals/*", "/station/*", "/preview", "/preview/*", "/tv-screens", "/tv-screens/"],
+    "not_found_handling": "404-page"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gravcap-backoffice",
+      // D1 database for this Worker (database_id is the existing production database).
+      "database_id": "015bb809-cba9-48ce-bd99-7fe6249abdb1",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Fires drink check-ins that are due even when nobody has the app open (also swept whenever an iPad or phone polls).
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": {
+    "APP_BASE_URL": "https://gravcap-backoffice.gravcapbrewing.workers.dev",
+    "BUSINESS_TZ": "America/Detroit",
+    // fixture | sandbox | production
+    "SQUARE_MODE": "fixture",
+    // "1" lets approved schedule requests update Square (needs TIMECARDS_WRITE)
+    "SQUARE_SCHEDULE_WRITE": "0",
+    // "1" adds ORDERS_WRITE, PAYMENTS_WRITE and DEVICE_CREDENTIAL_MANAGEMENT when connecting Square, so servers can place orders and take payment (see SETUP.md, Server ordering)
+    "POS_ORDERING": "1",
+    // Event tickets: "0" off | "sample" sample events + pretend checkout (no Square) | "1" live Square checkout; "1" also asks Square for ORDERS_WRITE, PAYMENTS_WRITE, CUSTOMERS_*, LOYALTY_* (see SETUP.md, Events and tickets)
+    "EVENT_TICKETS": "0",
+    // fixture | live
+    "XERO_MODE": "fixture",
+    // The trivia TV app whose TVs the owner-only "Live TV screens" page mirrors (read-only)
+    "TRIVIA_URL": "https://gravcap-trivia.gravcapbrewing.workers.dev"
+  }
+  // Optional: video uploads for the trivia TVs' Quickfire breaks (src/tv-feed.js). R2 isn't enabled on the account yet, so owners
+  // paste video links instead. After enabling R2: "r2_buckets": [{ "binding": "TV_MEDIA", "bucket_name": "gravcap-tv-media" }]
+  // Secrets (never in this file): TOKEN_ENC_KEY, SQUARE_CLIENT_ID, SQUARE_CLIENT_SECRET, SQUARE_WEBHOOK_SIGNATURE_KEY, XERO_CLIENT_ID, XERO_CLIENT_SECRET, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT (phone alerts)
+}

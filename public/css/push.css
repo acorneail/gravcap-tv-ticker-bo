@@ -1,0 +1,12 @@
+/* Phone alerts card (staff phones and the manager screen) */
+.push-card { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; background: var(--white); border: 1px solid var(--stone-200); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
+.push-card.push-on { background: var(--ok-bg); border-color: #bfe1cb; }
+.push-card.push-ios { background: var(--gold-100); border-color: var(--gold-200); }
+.push-text { display: grid; gap: 3px; flex: 1 1 220px; min-width: 0; }
+.push-text strong { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.push-text span { font-size: 13px; line-height: 1.45; color: var(--stone-700, #444); }
+.push-text span b { color: var(--charcoal-900, #222); }
+.push-ico { width: 18px; height: 18px; vertical-align: -3px; flex: none; }
+.push-text span .push-ico { margin: 0 2px; }
+.push-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.push-actions .btn { min-height: 44px; }

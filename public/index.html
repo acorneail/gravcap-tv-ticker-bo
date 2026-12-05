@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAVCAP BREWING · Back Office</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/hr.css" />
+  <link rel="stylesheet" href="/css/recipes.css" />
+</head>
+<body>
+  <div class="app-shell" id="adminShell" hidden>
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo-wrap"><img src="/assets/gravcap-logo.png" alt="Gravcap Brewing" width="206" height="240" /></div>
+        <div>
+          <div class="brand-name">GRAVCAP BREWING</div>
+          <div class="brand-sub">Gravel Capitol Brewery · Oxford, MI</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="snav-label">Overview</div>
+        <button class="snav-btn" data-route="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Dashboard</span></button>
+        <div class="snav-label">Sales &amp; Costs</div>
+        <button class="snav-btn" data-route="uploads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Purchases / Uploads</span></button>
+        <button class="snav-btn" data-route="costs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Costs &amp; Prices</span></button>
+        <div class="snav-label">Bar &amp; Staff</div>
+        <button class="snav-btn" data-route="pours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3h8l-1.2 7.2a5 5 0 1 1-5.6 0L8 3z"/><path d="M12 15v6"/><path d="M9 21h6"/></svg><span>Pour Analysis</span></button>
+        <button class="snav-btn" data-route="variance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="3" width="10" height="14" rx="2"/><path d="M9 8h6M9 12h4"/><path d="M4 20h16"/></svg><span>Liquor Variance</span></button>
+        <button class="snav-btn" data-route="staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Staff &amp; Schedules</span></button>
+        <button class="snav-btn" data-route="requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg><span>Schedule Requests</span><span class="nav-badge" data-pending-badge hidden>0</span></button>
+        <button class="snav-btn" data-route="hr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg><span>HR Documents</span><span class="nav-badge" data-hr-badge hidden>0</span></button>
+        <button class="snav-btn" data-route="drinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9v6a4.5 4.5 0 0 1-9 0z"/><path d="M15 5h2.5a2 2 0 0 1 0 5H15"/><path d="M5 21h11"/><path d="M10.5 13.5V21"/></svg><span>Drink Check-ins</span></button>
+        <a class="snav-btn" href="/pos.html#tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg><span>Server Ordering</span></a>
+        <!-- events branch: events/tickets + party rooms -->
+        <a class="snav-btn" href="/events.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12"/></svg><span>Events &amp; Tickets</span></a>
+        <a class="snav-btn" href="/reservations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 14h3v3H8z"/></svg><span>Party Rooms</span></a>
+        <!-- /events branch -->
+        <div class="snav-label">Recipes</div>
+        <a class="snav-btn" href="/recipes.html" data-recipe-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6M9 12h4"/></svg><span>Recipe Books</span><span class="nav-badge" data-recipe-badge hidden>0</span></a>
+        <a class="snav-btn" href="/cook-recipes.html" data-cook-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6M9 12h4"/></svg><span>Cook Recipes</span><span class="nav-badge" data-cook-badge hidden>0</span></a>
+        <a class="snav-btn" href="/prep-recipes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span>Prep Recipes &amp; Videos</span></a>
+        <a class="snav-btn" href="/stations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Stations &amp; tasks</span></a>
+        <a class="snav-btn snav-preview" href="/preview" data-owner-only><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Preview station screens</span></a>
+        <a class="snav-btn snav-preview snav-tvs" href="/tv-screens" data-owner-only><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M12 18v3"/></svg><span>Live TV screens</span></a>
+        <a class="snav-btn" href="/tv-ticker.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M5 14h14"/><path d="M8 21h8M12 17v4"/></svg><span>TV ticker &amp; breaks</span></a>
+        <div class="snav-label">Manuals</div>
+        <a class="snav-btn" href="/manuals/Gravcap-owner.pdf" target="_blank" rel="noopener" data-manual="owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Owners Manual</span></a>
+        <a class="snav-btn" href="/manuals/Gravcap-server.pdf" target="_blank" rel="noopener" data-manual="server"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Server Manual</span></a>
+        <a class="snav-btn" href="/manuals/Gravcap-bartender.pdf" target="_blank" rel="noopener" data-manual="bartender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Bartender Manual</span></a>
+        <a class="snav-btn" href="/manuals/Gravcap-brewer.pdf" target="_blank" rel="noopener" data-manual="brewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Brewer Manual</span></a>
+        <a class="snav-btn" href="/manuals/Gravcap-cook.pdf" target="_blank" rel="noopener" data-manual="cook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Cook Manual</span></a>
+        <div class="snav-label">Finance</div>
+        <button class="snav-btn" data-route="xero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/></svg><span>Xero</span></button>
+        <button class="snav-btn" data-route="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Settings</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-status"><span class="status-dot">Square</span><span id="sqStatusText">…</span></div>
+        <div class="sidebar-status"><span class="status-dot">Xero</span><span id="xeroStatusText">…</span></div>
+        <div class="sidebar-status"><span id="whoami" class="small"></span><button class="btn btn-sm btn-outline" id="signOutBtn" type="button">Sign out</button></div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand-mark"><img src="/assets/gravcap-logo.png" alt="Gravcap Brewing" width="206" height="240" /></div>
+          <div class="topbar-titles">
+            <div class="topbar-eyebrow">GRAVCAP BREWING · Back Office</div>
+            <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="location-chip">Oxford, MI</span>
+          <span class="example-badge" id="exampleBadge" hidden title="Square and Xero aren't connected yet, so screens show example data">Example data</span>
+        </div>
+      </header>
+      <main class="main-content" id="view" aria-live="polite"></main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button class="bnav-btn" data-route="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Home</span></button>
+      <button class="bnav-btn" data-route="pours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3h8l-1.2 7.2a5 5 0 1 1-5.6 0L8 3z"/><path d="M12 15v6"/><path d="M9 21h6"/></svg><span>Pours</span></button>
+      <button class="bnav-btn" data-route="staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Staff</span></button>
+      <button class="bnav-btn" data-route="requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg><span>Requests</span><span class="nav-badge" data-pending-badge hidden>0</span></button>
+      <button class="bnav-btn" type="button" id="moreNavBtn" aria-expanded="false" aria-controls="moreSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg><span>More</span></button>
+    </nav>
+    <div class="more-sheet" id="moreSheet" hidden>
+      <button class="more-sheet-backdrop" type="button" id="moreSheetBackdrop" aria-label="Close menu"></button>
+      <div class="more-sheet-panel" role="dialog" aria-label="More screens">
+        <div class="more-sheet-title">More</div>
+        <a class="more-item" href="/recipes.html"><span>Recipe Books</span><span class="nav-badge" data-recipe-badge hidden>0</span></a>
+        <a class="more-item" href="/cook-recipes.html"><span>Cook Recipes</span><span class="nav-badge" data-cook-badge hidden>0</span></a>
+        <a class="more-item" href="/prep-recipes.html"><span>Prep Recipes &amp; Videos</span></a>
+        <a class="more-item" href="/stations.html"><span>Stations &amp; tasks</span></a>
+        <a class="more-item" href="/preview" data-owner-only><span>Preview station screens</span></a>
+        <a class="more-item" href="/tv-screens" data-owner-only><span>Live TV screens</span></a>
+        <a class="more-item" href="/tv-ticker.html"><span>TV ticker &amp; breaks</span></a>
+        <!-- events branch --><a class="more-item" href="/events.html"><span>Events &amp; Tickets</span></a><a class="more-item" href="/reservations.html"><span>Party Rooms</span></a><!-- /events branch -->
+        <button class="more-item" data-route="uploads"><span>Purchases / Uploads</span></button>
+        <button class="more-item" data-route="costs"><span>Costs &amp; Prices</span></button>
+        <button class="more-item" data-route="variance"><span>Liquor Variance</span></button>
+        <button class="more-item" data-route="hr"><span>HR Documents</span><span class="nav-badge" data-hr-badge hidden>0</span></button>
+        <button class="more-item" data-route="drinks"><span>Drink Check-ins</span></button>
+        <button class="more-item" data-route="xero"><span>Xero</span></button>
+        <button class="more-item" data-route="settings"><span>Settings</span></button>
+        <a class="more-item" href="/manuals/Gravcap-owner.pdf" target="_blank" rel="noopener"><span>Owners Manual</span></a>
+        <a class="more-item" href="/manuals/Gravcap-server.pdf" target="_blank" rel="noopener"><span>Server Manual</span></a>
+        <a class="more-item" href="/manuals/Gravcap-bartender.pdf" target="_blank" rel="noopener"><span>Bartender Manual</span></a>
+        <a class="more-item" href="/manuals/Gravcap-brewer.pdf" target="_blank" rel="noopener"><span>Brewer Manual</span></a>
+        <a class="more-item" href="/manuals/Gravcap-cook.pdf" target="_blank" rel="noopener"><span>Cook Manual</span></a>
+        <button class="more-item" id="moreSignOut" type="button"><span>Sign out</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/vendor/xlsx.full.min.js"></script>
+  <script type="module" src="/js/admin.js"></script>
+  <script type="module" src="/js/docs-banner.js"></script>
+  <script type="module" src="/js/recipe-badge.js"></script>
+  <script type="module" src="/js/cook-badge.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* Servers' phone view of their open food tickets. Read only: nothing on this page is a button that changes an order. */
+.mt-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.mt-who { font-weight: 800; font-size: 18px; }
+.mt-counts { display: flex; gap: 8px; flex-wrap: wrap; }
+.mt-count { border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 800; background: var(--stone-100, #eee); color: var(--stone-700, #444); }
+.mt-count.ready { background: var(--ok-bg); color: var(--ok-text); }
+.mt-count.partial { background: var(--warn-bg); color: var(--warn-text); }
+.mt-note { font-size: 13px; color: var(--stone-600, #555); margin: 0 0 12px; display: flex; gap: 8px; align-items: center; }
+.mt-live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--stone-600, #555); }
+.mt-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-text); display: inline-block; }
+.mt-live.off i { background: var(--alert-text); }
+.mt-banner { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #f0d9a8; border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.mt-banner.err { background: var(--alert-bg); color: var(--alert-text); border-color: #f0b8b6; }
+.mt-picker { margin-bottom: 14px; }
+.mt-picker select { width: 100%; min-height: 48px; font-size: 16px; }
+.mt-list { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .mt-list { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); align-items: start; } }
+.mt-ticket { background: var(--white, #fff); border: 1px solid var(--stone-200, #ddd); border-left-width: 8px; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+.mt-ticket.stage-cooking { border-left-color: var(--stone-400, #aaa); }
+.mt-ticket.stage-partial { border-left-color: var(--gold-500); }
+.mt-ticket.stage-ready { border-left-color: #2fa866; }
+.mt-ticket.age-warn.stage-cooking, .mt-ticket.age-warn.stage-partial { border-left-color: #e08a00; }
+.mt-ticket.age-late.stage-cooking, .mt-ticket.age-late.stage-partial { border-left-color: #d9433a; }
+.mt-head { padding: 12px 14px 8px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+.mt-order { font-size: 22px; font-weight: 800; line-height: 1.1; }
+.mt-order small { font-size: 12px; letter-spacing: .08em; color: var(--stone-600, #555); margin-right: 6px; }
+.mt-elapsed { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+.mt-elapsed small { display: block; font-size: 11px; font-weight: 700; color: var(--stone-600, #555); letter-spacing: .04em; }
+.age-warn .mt-elapsed { color: var(--warn-text); } .age-late .mt-elapsed { color: var(--alert-text); }
+.mt-who2 { font-size: 15px; color: var(--stone-800, #222); }
+.mt-status { justify-self: end; }
+.mt-pill { display: inline-block; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 800; }
+.mt-pill.stage-cooking { background: var(--stone-100, #eee); color: var(--stone-800, #222); }
+.mt-pill.stage-partial { background: var(--warn-bg); color: var(--warn-text); }
+.mt-pill.stage-ready { background: var(--ok-bg); color: var(--ok-text); }
+.mt-example { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; background: var(--warn-bg); color: var(--warn-text); border-radius: 6px; padding: 2px 8px; }
+.mt-bar2 { height: 6px; background: var(--stone-100, #eee); } .mt-bar2 i { display: block; height: 100%; background: #2fa866; }
+.mt-items { list-style: none; margin: 0; padding: 4px 14px 6px; }
+.mt-item { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; padding: 9px 0; border-top: 1px solid var(--stone-100, #eee); align-items: start; }
+.mt-item:first-child { border-top: 0; }
+.mt-box { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--stone-400, #aaa); display: grid; place-items: center; background: var(--white, #fff); }
+.mt-item.done .mt-box { background: #2fa866; border-color: #2fa866; color: #fff; }
+.mt-box svg { width: 18px; height: 18px; display: none; } .mt-item.done .mt-box svg { display: block; }
+.mt-iname { font-weight: 700; font-size: 16px; } .mt-item.done .mt-iname { color: var(--stone-600, #555); text-decoration: line-through; }
+.mt-qty { color: var(--gold-700, #b9770e); margin-right: 4px; }
+.mt-isub { display: block; font-size: 13px; color: var(--stone-600, #555); font-weight: 400; }
+.mt-istate { font-size: 12px; font-weight: 800; letter-spacing: .03em; padding-top: 4px; color: var(--stone-600, #555); }
+.mt-item.done .mt-istate { color: var(--ok-text); }
+.mt-foot { padding: 8px 14px 12px; font-size: 13px; color: var(--stone-600, #555); }
+.stage-ready .mt-foot { color: var(--ok-text); font-weight: 700; }
+
+/* Drink check-ins */
+.ci-list { display: grid; gap: 10px; margin-bottom: 12px; }
+.ci-card { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; background: var(--gold-100); border: 1px solid var(--gold-200); border-left: 8px solid var(--gold-500); border-radius: 16px; padding: 12px 14px; }
+.ci-ico { width: 38px; height: 38px; border-radius: 50%; background: var(--gold-500); color: var(--forest-950); display: grid; place-items: center; }
+.ci-ico svg { width: 20px; height: 20px; }
+.ci-text { display: grid; gap: 2px; min-width: 0; }
+.ci-text strong { font-size: 17px; }
+.ci-text span { font-size: 14px; color: var(--stone-700, #444); line-height: 1.4; }
+.ci-card .btn { grid-column: 1 / -1; min-height: 48px; font-size: 16px; }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f3a2a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Gravcap Brew" />
+  <meta name="robots" content="noindex" />
+  <link rel="manifest" href="/manifest-brew.webmanifest" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <title>Brew iPad · Gravcap Brewing</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/step-video.css" />
+  <link rel="stylesheet" href="/css/recipes.css" />
+  <link rel="stylesheet" href="/css/batches.css" />
+  <link rel="stylesheet" href="/css/brew-kiosk.css" />
+</head>
+<body class="employee-page recipes-page kiosk">
+  <!-- Confined screen: no links to the rest of the app. The only way out is "Sign out / switch brewer". -->
+  <div class="kk-lock-banner" id="kLockBanner" hidden role="status">Locked after 10 minutes. Your batch stays on screen. Tap a button and enter your PIN to continue.</div>
+  <header class="kk-bar" id="kBar" hidden>
+    <div class="kk-brand"><img src="/assets/gravcap-logo.png" alt="" width="206" height="240" /><div><span>GRAVCAP BREWING</span><b>Brew iPad</b></div></div>
+    <div class="kk-who"><span id="kName"></span><a class="btn btn-outline kk-out" href="/manuals/Gravcap-brewer.pdf" target="_blank" rel="noopener" id="kManual">Manual</a><button class="btn btn-outline kk-out" type="button" id="kOut">Sign out / switch brewer</button></div>
+  </header>
+  <main class="rb-main"><div class="rb-inner" id="view"><p class="muted">Loading…</p></div></main>
+  <div class="kk-idle" id="kIdle" hidden><div class="kk-idle-card" role="alertdialog" aria-live="assertive"><h2>Still there?</h2><p>The screen will lock in <b id="kLeft">1:00</b>. Your batch stays on screen.</p><button class="btn btn-primary" type="button" id="kStay">I'm still here</button></div></div>
+  <div class="kk-lock-overlay" id="kLockOverlay" hidden>
+    <div class="kk-lock-panel" id="kLockPanel" role="dialog" aria-modal="true" aria-label="Enter your PIN to continue"></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/brew-kiosk.js"></script>
+</body>
+</html>

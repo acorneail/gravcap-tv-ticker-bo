@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My open tickets · Gravcap Brewing</title>
+  <link rel="icon" href="/assets/gravcap-logo.png" /><link rel="manifest" href="/staff.webmanifest" /><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" /><link rel="stylesheet" href="/css/push.css" /><link rel="stylesheet" href="/css/styles.css" /><link rel="stylesheet" href="/css/hr.css" /><link rel="stylesheet" href="/css/my-tickets.css" />
+</head>
+<body class="employee-page" data-manual="server">
+  <header class="emp-topbar">
+    <div class="emp-topbar-left">
+      <div class="emp-topbar-logo"><img src="/assets/gravcap-logo.png" alt="" width="206" height="240" /></div>
+      <div><div class="topbar-eyebrow">GRAVCAP BREWING</div><h1 class="emp-topbar-title">My open tickets</h1></div>
+    </div>
+    <div class="row-actions">
+      <a class="btn btn-outline btn-sm" href="/my-schedule.html" id="backLink">My schedule</a>
+      <a class="btn btn-outline btn-sm" href="/#staff" id="adminBack" hidden>Back office</a>
+    </div>
+  </header>
+  <main class="emp-main"><div class="emp-main-inner" id="ciView" aria-live="polite"></div><div class="emp-main-inner" id="pushSlot" hidden></div><div class="emp-main-inner" id="mtView"><p class="muted">Loading…</p></div></main>
+  <script type="module" src="/js/docs-banner.js"></script>
+  <script type="module" src="/js/my-tickets.js"></script>
+  <script type="module" src="/js/checkins.js"></script>
+  <script type="module" src="/js/push-button.js"></script>
+  <script type="module" src="/js/manual-link.js"></script>
+</body>
+</html>
